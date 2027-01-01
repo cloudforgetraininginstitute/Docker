@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudForge DevOps Portal</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CLOUDFORGE</div>
+    <p>Training Institute | Cloud & DevOps Learning Platform</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="courses.html">Courses</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="hero">
+    <h1>Build Your Career in Cloud & DevOps</h1>
+    <p>Learn Real-Time Technologies with Hands-on Practical Training</p>
+    <a href="courses.html" class="btn">Explore Courses</a>
+</section>
+
+<section class="container">
+    <h2>Our Technology Training</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>AWS Cloud</h3>
+            <p>EC2, S3, IAM, VPC, Lambda and CloudWatch.</p>
+        </div>
+
+        <div class="card">
+            <h3>Docker</h3>
+            <p>Dockerfile, Images, Containers and Docker Compose.</p>
+        </div>
+
+        <div class="card">
+            <h3>Kubernetes</h3>
+            <p>Pods, Deployments, Services and Cluster Management.</p>
+        </div>
+
+        <div class="card">
+            <h3>Terraform</h3>
+            <p>Infrastructure as Code and AWS Automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Linux</h3>
+            <p>Linux Administration and Shell Scripting.</p>
+        </div>
+
+        <div class="card">
+            <h3>DevOps</h3>
+            <p>Git, Jenkins, Ansible and CI/CD Pipelines.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container info">
+    <h2>Why CloudForge?</h2>
+    <p>Industry-oriented practical training.</p>
+    <p>Real-time AWS and DevOps projects.</p>
+    <p>Hands-on troubleshooting exercises.</p>
+    <p>Interview preparation and career guidance.</p>
+</section>
+
+<section class="container info">
+    <h2>Application Information</h2>
+    <p>Application: CloudForge DevOps Portal</p>
+    <p>Version: <span id="version">Loading...</span></p>
+    <p>Environment: <span id="environment">Loading...</span></p>
+    <p>Build: <span id="build">Loading...</span></p>
+</section>
+
+<footer>
+    <h3>CloudForge Training Institute</h3>
+    <p>Email: cloudforgetrainings@gmail.com</p>
+    <p>Learn Today | Build Tomorrow | Become a Cloud Expert</p>
+    <p>Copyright &copy; 2027 CloudForge Training Institute</p>
+</footer>
+
+<script>
+fetch('/app-info.json')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('version').textContent = data.version;
+        document.getElementById('environment').textContent = data.environment;
+        document.getElementById('build').textContent = data.build;
+    })
+    .catch(() => {
+        document.getElementById('version').textContent = 'Unavailable';
+        document.getElementById('environment').textContent = 'Unavailable';
+        document.getElementById('build').textContent = 'Unavailable';
+    });
+</script>
+
+</body>
+</html>
